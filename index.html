@@ -4,42 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orta Dünya Zaman Çizelgesi</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-    
-    <!-- TimelineJS3 CSS -->
-    <link title="timeline-styles" rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
-    
-    <!-- Custom Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header id="hdr">
-        <div class="hdr-left">
+<header id="hdr">
+    <div class="hdr-left">
+        <div class="hdr-logo">⚗</div>
+        <div class="hdr-titles">
             <h1>ORTA DÜNYA ZAMAN ÇİZELGESİ</h1>
-            <div class="sub">J.R.R. TOLKIEN KÜLLİYATI DİJİTAL ARŞİVİ</div>
+            <div class="sub">J.R.R. TOLKIEN KÜLLİYATI · DİJİTAL ARŞİV</div>
         </div>
-        <div class="hdr-right">
-            <div id="char-selector">
-                <button class="char-pill on" data-char="gandalf">GANDALF</button>
-                <button class="char-pill" data-char="sauron" disabled>SAURON (YAKINDA)</button>
-                <button class="char-pill" data-char="aragorn" disabled>ARAGORN (YAKINDA)</button>
-            </div>
-            <input type="text" id="srch" placeholder="Olay veya yer ara...">
+    </div>
+    <div class="hdr-right">
+        <div id="char-selector">
+            <!-- Karakterler JS ile dinamik eklenecek -->
         </div>
-    </header>
+        <div class="search-wrap">
+            <input type="text" id="srch" placeholder="🔍  Olay veya yer ara...">
+            <button id="srch-clear" title="Temizle">✕</button>
+        </div>
+    </div>
+</header>
 
-    <main id="main">
-        <!-- TimelineJS buraya yüklenecek -->
-        <div id="timeline-embed" style="width: 100%; height: 100%"></div>
-    </main>
+<!-- NAVİGATOR BAR -->
+<div id="nav-bar">
+    <div class="nav-left">
+        <button class="nav-btn" id="btn-first" title="İlk olay (Home)">⏮</button>
+        <button class="nav-btn" id="btn-prev"  title="Önceki (←)">◀</button>
+        <div id="nav-counter">
+            <span id="nav-cur">—</span>
+            <span class="nav-sep">/</span>
+            <span id="nav-tot">—</span>
+        </div>
+        <button class="nav-btn" id="btn-next"  title="Sonraki (→)">▶</button>
+        <button class="nav-btn" id="btn-last"  title="Son olay (End)">⏭</button>
+    </div>
+    <div class="nav-center">
+        <div id="nav-title-bar">—</div>
+    </div>
+    <div class="nav-right">
+        <div id="group-filter-wrap"></div>
+        <button class="nav-btn zoom-btn" id="btn-zoom-in"  title="Yakınlaştır (+)">＋</button>
+        <button class="nav-btn zoom-btn" id="btn-zoom-out" title="Uzaklaştır (−)">－</button>
+        <span id="zoom-label">Yakın</span>
+    </div>
+</div>
 
-    <!-- TimelineJS3 JS -->
-    <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
-    
-    <!-- Custom Script -->
-    <script src="script.js"></script>
+<!-- LOADING -->
+<div id="loading">
+    <div class="load-rune">᚛✦᚜</div>
+    <div class="load-text">Tarih Sayfaları Açılıyor…</div>
+    <div class="load-bar"><div class="load-fill" id="load-fill"></div></div>
+</div>
+
+<!-- ERROR -->
+<div id="error-box" style="display:none">
+    <div class="err-icon">⚠</div>
+    <div class="err-msg" id="err-msg">Veri yüklenemedi.</div>
+    <button class="nav-btn" id="btn-retry">↺ Tekrar Dene</button>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div id="app" style="display:none">
+
+    <!-- SOL: Kart Paneli -->
+    <div id="card-panel">
+        <div id="card-img-wrap">
+            <img id="card-img" src="" alt="" style="display:none">
+            <div id="card-img-placeholder">⚗</div>
+        </div>
+        <div id="card-body">
+            <div id="card-group-badge"></div>
+            <div id="card-date"></div>
+            <h2 id="card-headline"></h2>
+            <div id="card-text"></div>
+            <div id="card-credit"></div>
+        </div>
+    </div>
+
+    <!-- SAĞ: Timeline Şeridi -->
+    <div id="timeline-panel">
+        <div id="timeline-track-wrap">
+            <div id="timeline-axis"></div>
+            <div id="timeline-track"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- KBD HİNT -->
+<div id="kbd-hint">← → tuşları ile gezin &nbsp;·&nbsp; + − yakınlaştır &nbsp;·&nbsp; Home/End ilk/son</div>
+
+<script src="script.js"></script>
 </body>
 </html>
