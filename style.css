@@ -1,0 +1,155 @@
+/* ═══════════════════════════════════════════
+   RENK PALETİ — Gece Mavisi / Gümüş / Zümrüt
+   ═══════════════════════════════════════════ */
+:root {
+  --bg:           #0d1117;
+  --bg2:          #161b22;
+  --bg3:          #1c2430;
+  --panel:        #111827;
+  --border:       #2d3748;
+  --border2:      #3d4f63;
+  --silver:       #94a3b8;
+  --silver-light: #cbd5e1;
+  --silver-bright:#e2e8f0;
+  --emerald:      #10b981;
+  --emerald-dim:  #065f46;
+  --emerald-glow: #34d399;
+  --gold:         #d4a017;
+  --gold-light:   #fbbf24;
+  --accent:       #6366f1;   /* indigo vurgu */
+  --text:         #e2e8f0;
+  --text-dim:     #94a3b8;
+  --text-muted:   #64748b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; }
+
+body {
+  background: var(--bg);
+  font-family: 'IM Fell English', serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+#hdr {
+  background: linear-gradient(135deg, #0a0f1a 0%, #0d1117 50%, #0a0f1a 100%);
+  border-bottom: 1px solid var(--border2);
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  z-index: 100;
+}
+
+#hdr::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 100% at 50% -10%, rgba(99,102,241,0.12), transparent);
+  pointer-events: none;
+}
+
+.hdr-left h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, var(--silver-bright), var(--emerald-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hdr-left .sub {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 0.15rem;
+}
+
+.hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ── CHAR PILLS ── */
+.char-pill {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.char-pill:hover { border-color: var(--emerald); color: var(--emerald); }
+.char-pill.on { background: var(--emerald-dim); border-color: var(--emerald); color: var(--emerald-glow); }
+.char-pill:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── SEARCH ── */
+#srch {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.78rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.3rem 0.7rem;
+  color: var(--text);
+  width: 180px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#srch:focus { border-color: var(--emerald); }
+#srch::placeholder { color: var(--text-muted); font-style: italic; }
+
+/* ── MAIN AREA ── */
+#main {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── TIMELINEJS OVERRIDES ── */
+.vlb-timeline {
+    background-color: var(--bg) !important;
+}
+
+.tl-timeline {
+    font-family: 'IM Fell English', serif !important;
+}
+
+.tl-headline, .tl-headline-date {
+    font-family: 'Cinzel Decorative', serif !important;
+    color: var(--silver-bright) !important;
+}
+
+.tl-text-content p {
+    color: var(--text-dim) !important;
+    line-height: 1.8 !important;
+}
+
+.tl-slidenav-next, .tl-slidenav-previous {
+    background-color: rgba(22, 27, 34, 0.5) !important;
+}
+
+.tl-slidenav-content-container .tl-slidenav-title {
+    font-family: 'Cinzel', serif !important;
+    color: var(--emerald-glow) !important;
+}
+
+.tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2 {
+    font-family: 'Cinzel', serif !important;
+    font-size: 12px !important;
+}
